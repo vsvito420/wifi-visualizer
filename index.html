@@ -8,26 +8,32 @@
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0a0f;color:#e0e0e0;font-family:'Segoe UI',system-ui,sans-serif;overflow:hidden;}
 #canvas{display:block;width:100vw;height:100vh;}
-#ui{position:fixed;top:0;left:0;width:320px;height:100vh;background:rgba(10,10,20,0.92);backdrop-filter:blur(12px);border-right:1px solid #1e3a5f;overflow-y:auto;padding:12px;z-index:10;transition:transform 0.3s;}
-#ui.collapsed{transform:translateX(-310px);}
-#toggle-ui{position:fixed;top:12px;left:325px;z-index:20;background:#1a3a6a;border:1px solid #2a5a9a;color:#7abfff;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:12px;transition:left 0.3s;}
+#ui{position:fixed;top:0;left:0;width:340px;height:100vh;background:rgba(10,10,20,0.93);backdrop-filter:blur(12px);border-right:1px solid #1e3a5f;overflow-y:auto;padding:12px;z-index:10;transition:transform 0.3s;}
+#ui.collapsed{transform:translateX(-330px);}
+#toggle-ui{position:fixed;top:12px;left:345px;z-index:20;background:#1a3a6a;border:1px solid #2a5a9a;color:#7abfff;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:12px;transition:left 0.3s;}
 #ui.collapsed~#toggle-ui{left:16px;}
-h2{color:#7abfff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin:12px 0 8px;border-bottom:1px solid #1e3a5f;padding-bottom:4px;}
-.section{margin-bottom:14px;}
-label{font-size:11px;color:#8ab4d4;display:block;margin-bottom:3px;}
+h2{color:#7abfff;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:10px 0 7px;border-bottom:1px solid #1e3a5f;padding-bottom:4px;}
+.section{margin-bottom:12px;}
+label{font-size:11px;color:#8ab4d4;display:block;margin-bottom:2px;}
 input[type=range]{width:100%;accent-color:#4a9eff;height:16px;}
-input[type=number],input[type=text]{width:100%;background:#0d1a2e;border:1px solid #1e3a5f;color:#e0e0e0;padding:5px 8px;border-radius:4px;font-size:12px;}
-button{background:#1a3a6a;border:1px solid #2a5a9a;color:#7abfff;padding:6px 12px;border-radius:5px;cursor:pointer;font-size:11px;width:100%;margin-top:4px;transition:background 0.2s;}
+input[type=number],input[type=text]{width:100%;background:#0d1a2e;border:1px solid #1e3a5f;color:#e0e0e0;padding:4px 7px;border-radius:4px;font-size:12px;}
+input[type=number]:focus,input[type=text]:focus{outline:none;border-color:#4a9eff;}
+button{background:#1a3a6a;border:1px solid #2a5a9a;color:#7abfff;padding:5px 10px;border-radius:5px;cursor:pointer;font-size:11px;width:100%;margin-top:3px;transition:background 0.2s;}
 button:hover{background:#2a5a9a;}
 button.active{background:#0a5a3a;border-color:#1a9a6a;color:#5affbf;}
 button.danger{background:#3a0a0a;border-color:#9a2a2a;color:#ff7a7a;}
-.row{display:flex;gap:6px;}
+button.warn{background:#3a2a0a;border-color:#9a7a2a;color:#ffcc7a;}
+.row{display:flex;gap:5px;}
 .row button{flex:1;}
+.xyz-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:5px;}
+.xyz-row label{font-size:10px;color:#5a9abf;margin-bottom:1px;}
+.xyz-wrap{display:flex;flex-direction:column;}
 .point-item{background:#0d1a2e;border:1px solid #1a3a5a;border-radius:5px;padding:6px 8px;margin-top:5px;font-size:11px;}
-.point-item .name{color:#7abfff;font-weight:600;}
+.point-item.selected{border-color:#4a9eff;background:#0d2040;}
+.point-item .name{color:#7abfff;font-weight:600;margin-bottom:2px;}
 .point-item .coords{color:#5a8ab0;font-size:10px;}
-.point-actions{display:flex;gap:4px;margin-top:4px;}
-.point-actions button{padding:3px 6px;font-size:10px;}
+.point-actions{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;}
+.point-actions button{padding:3px 6px;font-size:10px;flex:1;min-width:50px;}
 #status{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(10,20,40,0.9);border:1px solid #1e3a5f;padding:8px 16px;border-radius:20px;font-size:12px;color:#7abfff;z-index:30;pointer-events:none;transition:opacity 0.5s;}
 .tag-router{border-left:3px solid #ff9a00;}
 .tag-pc{border-left:3px solid #00ccff;}
@@ -38,28 +44,36 @@ button.danger{background:#3a0a0a;border-color:#9a2a2a;color:#ff7a7a;}
 .legend-dot{width:10px;height:10px;border-radius:50%;}
 select{width:100%;background:#0d1a2e;border:1px solid #1e3a5f;color:#e0e0e0;padding:5px 8px;border-radius:4px;font-size:12px;}
 .slider-row{display:flex;align-items:center;gap:6px;}
-.slider-row span{font-size:11px;color:#5a8ab0;min-width:34px;text-align:right;}
+.slider-row span{font-size:11px;color:#5a8ab0;min-width:38px;text-align:right;}
 #freq-info{font-size:10px;color:#5a8ab0;margin-top:3px;}
+.edit-panel{background:#0a1828;border:1px solid #2a5a9a;border-radius:5px;padding:8px;margin-top:6px;}
+.edit-panel h3{font-size:11px;color:#5affbf;margin-bottom:6px;}
+.name-row{display:flex;gap:5px;align-items:flex-end;}
+.name-row input{flex:1;}
+.name-row button{white-space:nowrap;padding:4px 8px;font-size:11px;width:auto;margin-top:0;}
+.ant-info{font-size:10px;color:#5a7a9a;line-height:1.5;background:#060e1a;border-radius:4px;padding:5px 7px;margin-top:4px;}
 </style>
 </head>
 <body>
 <canvas id="canvas"></canvas>
 <div id="ui">
   <div style="text-align:center;padding:4px 0 10px;">
-    <span style="font-size:16px;font-weight:700;color:#7abfff;">📡 WiFi Visualizer</span>
-    <div style="font-size:10px;color:#4a7a9a;margin-top:2px;">3D Signalanalyse & Raumplanung</div>
+    <span style="font-size:15px;font-weight:700;color:#7abfff;">📡 WiFi Visualizer</span>
+    <div style="font-size:10px;color:#4a7a9a;margin-top:2px;">3D Signalanalyse · XYZ CRUD · 6 Antennen</div>
   </div>
 
+  <!-- OBJ -->
   <div class="section">
-    <h2>📂 Raum / OBJ laden</h2>
-    <label>OBJ-Ordner wählen (obj + mtl + Texturen)</label>
+    <h2>📂 Raum / OBJ</h2>
+    <label>OBJ-Ordner (obj + mtl + Texturen)</label>
     <input type="file" id="obj-folder" webkitdirectory multiple accept=".obj,.mtl,.png,.jpg,.jpeg" style="font-size:10px;color:#7abfff;"/>
-    <div class="row" style="margin-top:6px;">
-      <button id="btn-demo-room">Demo-Raum laden</button>
+    <div class="row" style="margin-top:5px;">
+      <button id="btn-demo-room">Demo-Raum</button>
       <button id="btn-clear-room" class="danger">Raum löschen</button>
     </div>
   </div>
 
+  <!-- Mode -->
   <div class="section">
     <h2>🖱️ Platziermodus</h2>
     <div class="row">
@@ -70,11 +84,23 @@ select{width:100%;background:#0d1a2e;border:1px solid #1e3a5f;color:#e0e0e0;padd
       <button id="mode-zone">✅ Wohnfläche</button>
       <button id="mode-avoid">🚫 Nachbar</button>
     </div>
-    <div style="font-size:10px;color:#5a8ab0;margin-top:5px;">Klick ins 3D-Bild platziert Objekt</div>
+    <div style="font-size:10px;color:#5a8ab0;margin-top:4px;">Klick ins 3D-Bild platziert · oder XYZ manuell:</div>
+
+    <!-- Manual XYZ Add -->
+    <div style="margin-top:6px;">
+      <div class="xyz-row">
+        <div class="xyz-wrap"><label>X</label><input type="number" id="add-x" value="0" step="0.5"/></div>
+        <div class="xyz-wrap"><label>Y</label><input type="number" id="add-y" value="1" step="0.5"/></div>
+        <div class="xyz-wrap"><label>Z</label><input type="number" id="add-z" value="0" step="0.5"/></div>
+      </div>
+      <input type="text" id="add-name" placeholder="Name (optional, z.B. PC-Wohnzimmer)" style="margin-bottom:4px;"/>
+      <button id="btn-add-manual">➕ Manuell hinzufügen</button>
+    </div>
   </div>
 
+  <!-- Router Config -->
   <div class="section">
-    <h2>📡 Router / Antenne</h2>
+    <h2>📡 Antennen-Konfiguration</h2>
     <label>WiFi-Frequenz</label>
     <select id="sel-freq">
       <option value="2.4">2.4 GHz (bessere Reichweite)</option>
@@ -83,20 +109,31 @@ select{width:100%;background:#0d1a2e;border:1px solid #1e3a5f;color:#e0e0e0;padd
     </select>
     <div id="freq-info">Wellenlänge: ~6 cm · Dämpfung: mittel</div>
 
-    <label style="margin-top:8px;">Außenantennen Azimut (±°)</label>
-    <div class="slider-row">
-      <input type="range" id="ant-azimuth" min="0" max="90" value="45"/>
-      <span id="ant-azimuth-val">45°</span>
+    <div class="ant-info" style="margin-top:6px;">
+      🔧 <b>6 Antennen:</b><br>
+      • 2 Seite L/R: 180° (horizontal) + 90° nach oben (elevation)<br>
+      • 4 Hinten: gleichmäßig verteilt (Rückseite)
     </div>
-    <label>Außenantennen Elevation (°)</label>
+
+    <label style="margin-top:8px;">Seitenantennen Azimut (°) <small style="color:#4a6a8a">L/R Spreizung</small></label>
     <div class="slider-row">
-      <input type="range" id="ant-elev" min="0" max="90" value="15"/>
-      <span id="ant-elev-val">15°</span>
+      <input type="range" id="ant-azimuth" min="0" max="180" value="90"/>
+      <span id="ant-azimuth-val">90°</span>
     </div>
-    <label>Mittelantennen Spreizung (°)</label>
+    <label>Seitenantennen Elevation (°) <small style="color:#4a6a8a">nach oben</small></label>
     <div class="slider-row">
-      <input type="range" id="ant-spread" min="0" max="60" value="20"/>
-      <span id="ant-spread-val">20°</span>
+      <input type="range" id="ant-elev" min="0" max="90" value="90"/>
+      <span id="ant-elev-val">90°</span>
+    </div>
+    <label>Hinterantennen Spreizung (°)</label>
+    <div class="slider-row">
+      <input type="range" id="ant-spread" min="0" max="90" value="45"/>
+      <span id="ant-spread-val">45°</span>
+    </div>
+    <label>Hinterantennen Elevation (°)</label>
+    <div class="slider-row">
+      <input type="range" id="ant-back-elev" min="-30" max="90" value="20"/>
+      <span id="ant-back-elev-val">20°</span>
     </div>
     <label>Sendeleistung (dBm)</label>
     <div class="slider-row">
@@ -115,12 +152,14 @@ select{width:100%;background:#0d1a2e;border:1px solid #1e3a5f;color:#e0e0e0;padd
     </div>
   </div>
 
+  <!-- CRUD List -->
   <div class="section">
-    <h2>📌 Platzierte Objekte</h2>
+    <h2>📌 Objekte (CRUD)</h2>
     <div id="points-list"><div style="font-size:10px;color:#4a7a9a;">Noch keine Objekte gesetzt.</div></div>
-    <button id="btn-clear-points" class="danger" style="margin-top:6px;">Alle löschen</button>
+    <button id="btn-clear-points" class="danger" style="margin-top:6px;">🗑️ Alle löschen</button>
   </div>
 
+  <!-- Legend -->
   <div class="section">
     <h2>ℹ️ Legende</h2>
     <div class="legend">
@@ -128,14 +167,15 @@ select{width:100%;background:#0d1a2e;border:1px solid #1e3a5f;color:#e0e0e0;padd
       <div class="legend-item"><div class="legend-dot" style="background:#00ccff;"></div><span>PC / Endgerät</span></div>
       <div class="legend-item"><div class="legend-dot" style="background:#00ff88;"></div><span>Wohnfläche (Zielzone)</span></div>
       <div class="legend-item"><div class="legend-dot" style="background:#ff3333;"></div><span>Nachbar/Vermeiden</span></div>
-      <div class="legend-item"><div class="legend-dot" style="background:rgba(0,150,255,0.6);box-shadow:0 0 4px #0096ff;"></div><span>Hohe Signalstärke</span></div>
-      <div class="legend-item"><div class="legend-dot" style="background:rgba(0,255,100,0.4);"></div><span>Mittleres Signal</span></div>
-      <div class="legend-item"><div class="legend-dot" style="background:rgba(255,80,0,0.3);"></div><span>Schwaches Signal</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(0,150,255,0.7);box-shadow:0 0 4px #0096ff;"></div><span>Stark (&gt;65%)</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(0,255,100,0.5);"></div><span>Mittel (35–65%)</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(255,96,0,0.4);"></div><span>Schwach (12–35%)</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(255,0,0,0.2);"></div><span>Sehr schwach</span></div>
     </div>
   </div>
 </div>
 <button id="toggle-ui">◀</button>
-<div id="status">Bereit · Klick ins 3D-Bild oder Demo-Raum laden</div>
+<div id="status">Bereit · Demo-Raum laden oder OBJ importieren</div>
 
 <script type="importmap">
 {
@@ -151,8 +191,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { MTLLoader } from 'three/addons/loaders/MTLLoader.js';
 
-// ── Scene Setup ──────────────────────────────────────────────────────────────
-const renderer = new THREE.WebGLRenderer({canvas:document.getElementById('canvas'),antialias:true,alpha:false});
+// ── Scene ─────────────────────────────────────────────────────────────────────
+const renderer = new THREE.WebGLRenderer({canvas:document.getElementById('canvas'),antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
@@ -160,63 +200,65 @@ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x04080f);
-scene.fog = new THREE.FogExp2(0x04080f,0.018);
+scene.fog = new THREE.FogExp2(0x04080f,0.016);
 
 const camera = new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,500);
 camera.position.set(0,12,18);
 
 const controls = new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;
-controls.dampingFactor=0.08;
-controls.minDistance=1;
-controls.maxDistance=120;
+controls.enableDamping=true; controls.dampingFactor=0.08;
+controls.minDistance=1; controls.maxDistance=120;
 controls.maxPolarAngle=Math.PI*0.92;
 
-// Lighting
-const ambLight = new THREE.AmbientLight(0x112244,1.2);
-scene.add(ambLight);
+scene.add(new THREE.AmbientLight(0x112244,1.2));
 const dirLight = new THREE.DirectionalLight(0xffffff,1.4);
-dirLight.position.set(8,16,10);
-dirLight.castShadow=true;
-dirLight.shadow.mapSize.set(2048,2048);
-scene.add(dirLight);
-const hemi = new THREE.HemisphereLight(0x1a3a6a,0x0a0a0a,0.8);
-scene.add(hemi);
-
-// Grid
-const grid = new THREE.GridHelper(40,40,0x112244,0x0a1a30);
-scene.add(grid);
+dirLight.position.set(8,16,10); dirLight.castShadow=true;
+dirLight.shadow.mapSize.set(2048,2048); scene.add(dirLight);
+scene.add(new THREE.HemisphereLight(0x1a3a6a,0x0a0a0a,0.8));
+scene.add(new THREE.GridHelper(40,40,0x112244,0x0a1a30));
 
 // ── State ─────────────────────────────────────────────────────────────────────
 let mode = 'router';
-let placedPoints = [];
+let placedPoints = [];   // {id, type, name, pos, mesh, ring}
 let signalMeshes = [];
+let antennaGroup = null;
 let roomObj = null;
-let raycaster = new THREE.Raycaster();
-let mouse = new THREE.Vector2();
-let groundPlane = new THREE.Mesh(
+let selectedId = null;
+
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+const groundPlane = new THREE.Mesh(
   new THREE.PlaneGeometry(80,80),
   new THREE.MeshBasicMaterial({visible:false,side:THREE.DoubleSide})
 );
-groundPlane.rotation.x=-Math.PI/2;
+groundPlane.rotation.x = -Math.PI/2;
 scene.add(groundPlane);
 
-// ── Antenna Parameters ────────────────────────────────────────────────────────
-let antennaParams = {
-  azimuth:45, elevation:15, spread:20, power:20, neighborDamp:0.70,
-  frequency:5.0, opacity:0.55
+// ── Antenna Params ────────────────────────────────────────────────────────────
+const AP = {
+  azimuth:90,   // Seitenantennen L/R Winkel in Grad (180 = ganz flach auseinander)
+  elevation:90, // Seitenantennen nach oben (90 = senkrecht)
+  spread:45,    // Hinterantennen Spreizung
+  backElev:20,  // Hinterantennen Elevation
+  power:20,
+  neighborDamp:0.70,
+  frequency:5.0,
+  opacity:0.55
 };
 
-// ── UI Refs ───────────────────────────────────────────────────────────────────
+// ── Helpers ───────────────────────────────────────────────────────────────────
 const status = document.getElementById('status');
 const pointsList = document.getElementById('points-list');
-const freqInfo = document.getElementById('freq-info');
 
-function showStatus(msg,dur=2500){
+function showStatus(msg, dur=2500){
   status.textContent=msg; status.style.opacity='1';
   clearTimeout(showStatus._t);
   showStatus._t=setTimeout(()=>status.style.opacity='0',dur);
 }
+
+const modeColors = {router:0xff9a00, pc:0x00ccff, zone:0x00ff88, avoid:0xff3333};
+const modeIcons  = {router:'📡', pc:'💻', zone:'✅', avoid:'🚫'};
+function modeLabel(m){return{router:'Router',pc:'PC/Gerät',zone:'Wohnfläche',avoid:'Nachbar'}[m]||m;}
 
 // ── Mode Buttons ──────────────────────────────────────────────────────────────
 const modeBtns = {
@@ -230,12 +272,11 @@ Object.entries(modeBtns).forEach(([k,btn])=>{
     mode=k;
     Object.values(modeBtns).forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
-    showStatus(`Modus: ${modeLabel(k)} — Klick in 3D zum Platzieren`);
+    showStatus(`Modus: ${modeLabel(k)} — Klick in 3D oder XYZ eingeben`);
   });
 });
-function modeLabel(m){return{router:'Router',pc:'PC/Gerät',zone:'Wohnfläche',avoid:'Nachbar/Vermeiden'}[m]||m;}
 
-// ── Toggle UI ─────────────────────────────────────────────────────────────────
+// Toggle UI
 const ui=document.getElementById('ui');
 const toggleBtn=document.getElementById('toggle-ui');
 toggleBtn.addEventListener('click',()=>{
@@ -244,50 +285,185 @@ toggleBtn.addEventListener('click',()=>{
 });
 
 // ── Sliders ───────────────────────────────────────────────────────────────────
-function bindSlider(id,key,suffix,cb){
+function bindSlider(id,key,suffix,transform){
   const el=document.getElementById(id);
   const val=document.getElementById(id+'-val');
   el.addEventListener('input',()=>{
-    antennaParams[key]=parseFloat(el.value);
+    const v=parseFloat(el.value);
+    AP[key]=transform?transform(v):v;
     val.textContent=el.value+suffix;
-    if(cb)cb();
     rebuildSignal();
   });
 }
 bindSlider('ant-azimuth','azimuth','°');
 bindSlider('ant-elev','elevation','°');
 bindSlider('ant-spread','spread','°');
+bindSlider('ant-back-elev','backElev','°');
 bindSlider('ant-power','power','');
-bindSlider('ant-neighbor','neighborDamp','%',()=>{antennaParams.neighborDamp=antennaParams.neighborDamp/100;});
-// Fix: neighborDamp should be 0-1
-document.getElementById('ant-neighbor').addEventListener('input',function(){
-  antennaParams.neighborDamp=parseFloat(this.value)/100;
-});
-bindSlider('sig-opacity','opacity','%',()=>{antennaParams.opacity=antennaParams.opacity/100;});
-document.getElementById('sig-opacity').addEventListener('input',function(){
-  antennaParams.opacity=parseFloat(this.value)/100;
-  updateSignalOpacity();
+bindSlider('ant-neighbor','neighborDamp','%',v=>v/100);
+bindSlider('sig-opacity','opacity','%',v=>v/100);
+
+document.getElementById('sel-freq').addEventListener('change',function(){
+  AP.frequency=parseFloat(this.value);
+  updateFreqInfo(); rebuildSignal();
 });
 
-const selFreq=document.getElementById('sel-freq');
-selFreq.addEventListener('change',()=>{
-  antennaParams.frequency=parseFloat(selFreq.value);
-  updateFreqInfo();
-  rebuildSignal();
-});
 function updateFreqInfo(){
-  const f=antennaParams.frequency;
+  const f=AP.frequency;
   const wl=(300/f/1000*100).toFixed(1);
-  const damp=f>=6?'hoch (Wände stark dämpfend)':f>=5?'mittel-hoch':f>=2.4?'mittel':'gering';
-  freqInfo.textContent=`Wellenlänge: ~${wl} cm · Dämpfung: ${damp}`;
+  const d=f>=6?'hoch (Wände stark dämpfend)':f>=5?'mittel-hoch':f>=2.4?'mittel':'gering';
+  document.getElementById('freq-info').textContent=`Wellenlänge: ~${wl} cm · Dämpfung: ${d}`;
 }
 updateFreqInfo();
 
-function updateSignalOpacity(){
-  signalMeshes.forEach(m=>{
-    if(m.material){m.material.opacity=antennaParams.opacity*m.userData.opacityFactor||antennaParams.opacity;}
-  });
+// ── CRUD: Add Point ───────────────────────────────────────────────────────────
+function genId(){ return Date.now()+'_'+Math.random().toString(36).slice(2,6); }
+
+function addPoint(type, pos, name=''){
+  const id=genId();
+  const label=name.trim()||`${modeLabel(type)} ${placedPoints.filter(p=>p.type===type).length+1}`;
+
+  const geo = type==='zone'||type==='avoid'
+    ? new THREE.CylinderGeometry(0.4,0.4,0.05,16)
+    : new THREE.SphereGeometry(0.22,16,16);
+  const mat = new THREE.MeshLambertMaterial({color:modeColors[type],emissive:modeColors[type],emissiveIntensity:0.4});
+  const mesh = new THREE.Mesh(geo,mat);
+  mesh.position.copy(pos); mesh.castShadow=true;
+  scene.add(mesh);
+
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.28,0.42,32),
+    new THREE.MeshBasicMaterial({color:modeColors[type],transparent:true,opacity:0.35,side:THREE.DoubleSide})
+  );
+  ring.rotation.x=-Math.PI/2;
+  ring.position.copy(pos); ring.position.y+=0.02;
+  scene.add(ring);
+
+  placedPoints.push({id,type,name:label,pos:pos.clone(),mesh,ring});
+  renderPointsList();
+  if(type==='router') rebuildSignal();
+  showStatus(`${modeIcons[type]} ${label} gesetzt (${pos.x.toFixed(1)}, ${pos.y.toFixed(1)}, ${pos.z.toFixed(1)})`);
+  return id;
 }
+
+// ── CRUD: Update Position ─────────────────────────────────────────────────────
+function updatePointPosition(id, newPos){
+  const p=placedPoints.find(x=>x.id===id);
+  if(!p)return;
+  p.pos.copy(newPos);
+  p.mesh.position.copy(newPos);
+  p.ring.position.copy(newPos); p.ring.position.y+=0.02;
+  renderPointsList();
+  if(p.type==='router') rebuildSignal();
+  showStatus(`✏️ ${p.name} verschoben → (${newPos.x.toFixed(2)}, ${newPos.y.toFixed(2)}, ${newPos.z.toFixed(2)})`);
+}
+
+// ── CRUD: Update Name ─────────────────────────────────────────────────────────
+function updatePointName(id, newName){
+  const p=placedPoints.find(x=>x.id===id);
+  if(!p||!newName.trim())return;
+  p.name=newName.trim();
+  renderPointsList();
+}
+
+// ── CRUD: Remove ──────────────────────────────────────────────────────────────
+function removePoint(id){
+  const idx=placedPoints.findIndex(x=>x.id===id);
+  if(idx<0)return;
+  const p=placedPoints[idx];
+  scene.remove(p.mesh); scene.remove(p.ring);
+  placedPoints.splice(idx,1);
+  if(selectedId===id) selectedId=null;
+  renderPointsList();
+  if(p.type==='router') rebuildSignal();
+  showStatus(`🗑️ ${p.name} gelöscht`);
+}
+
+// ── Render Points List ────────────────────────────────────────────────────────
+function renderPointsList(){
+  if(!placedPoints.length){
+    pointsList.innerHTML='<div style="font-size:10px;color:#4a7a9a;">Noch keine Objekte gesetzt.</div>';
+    return;
+  }
+  pointsList.innerHTML=placedPoints.map(p=>`
+    <div class="point-item tag-${p.type}${selectedId===p.id?' selected':''}" id="pi-${p.id}">
+      <div class="name">${modeIcons[p.type]} ${p.name}</div>
+      <div class="coords">X:${p.pos.x.toFixed(2)} Y:${p.pos.y.toFixed(2)} Z:${p.pos.z.toFixed(2)}</div>
+      <div class="point-actions">
+        <button onclick="window._pFocus('${p.id}')">🎯 Fokus</button>
+        <button onclick="window._pEdit('${p.id}')" class="warn">✏️ Edit</button>
+        <button onclick="window._pRemove('${p.id}')" class="danger">🗑️</button>
+      </div>
+      ${selectedId===p.id ? `
+      <div class="edit-panel">
+        <h3>✏️ Bearbeiten</h3>
+        <div class="name-row">
+          <input type="text" id="edit-name-${p.id}" value="${p.name}" placeholder="Name"/>
+          <button onclick="window._pSaveName('${p.id}')">💾</button>
+        </div>
+        <div class="xyz-row" style="margin-top:6px;">
+          <div class="xyz-wrap"><label>X</label><input type="number" id="edit-x-${p.id}" value="${p.pos.x.toFixed(2)}" step="0.1"/></div>
+          <div class="xyz-wrap"><label>Y</label><input type="number" id="edit-y-${p.id}" value="${p.pos.y.toFixed(2)}" step="0.1"/></div>
+          <div class="xyz-wrap"><label>Z</label><input type="number" id="edit-z-${p.id}" value="${p.pos.z.toFixed(2)}" step="0.1"/></div>
+        </div>
+        <button onclick="window._pSaveXYZ('${p.id}')" style="margin-top:4px;">📍 Position übernehmen</button>
+      </div>` : ''}
+    </div>`).join('');
+}
+
+// Exposed globals for inline onclick
+window._pFocus = function(id){
+  const p=placedPoints.find(x=>x.id===id); if(!p)return;
+  controls.target.copy(p.pos);
+  camera.position.set(p.pos.x+3,p.pos.y+4,p.pos.z+5);
+};
+window._pEdit = function(id){
+  selectedId = (selectedId===id)?null:id;
+  renderPointsList();
+};
+window._pRemove = function(id){ removePoint(id); };
+window._pSaveName = function(id){
+  const el=document.getElementById('edit-name-'+id);
+  if(el) updatePointName(id,el.value);
+};
+window._pSaveXYZ = function(id){
+  const x=parseFloat(document.getElementById('edit-x-'+id)?.value||0);
+  const y=parseFloat(document.getElementById('edit-y-'+id)?.value||0);
+  const z=parseFloat(document.getElementById('edit-z-'+id)?.value||0);
+  updatePointPosition(id, new THREE.Vector3(x,y,z));
+};
+
+// ── Manual Add Button ─────────────────────────────────────────────────────────
+document.getElementById('btn-add-manual').addEventListener('click',()=>{
+  const x=parseFloat(document.getElementById('add-x').value)||0;
+  const y=parseFloat(document.getElementById('add-y').value)||1;
+  const z=parseFloat(document.getElementById('add-z').value)||0;
+  const name=document.getElementById('add-name').value;
+  addPoint(mode, new THREE.Vector3(x,y,z), name);
+  document.getElementById('add-name').value='';
+});
+
+// ── Clear All ─────────────────────────────────────────────────────────────────
+document.getElementById('btn-clear-points').addEventListener('click',()=>{
+  placedPoints.forEach(p=>{scene.remove(p.mesh);scene.remove(p.ring);});
+  placedPoints=[]; selectedId=null;
+  clearSignal(); renderPointsList();
+  showStatus('Alle Objekte gelöscht');
+});
+
+// ── Canvas Click → Place ──────────────────────────────────────────────────────
+renderer.domElement.addEventListener('click',function(e){
+  if(e.target!==renderer.domElement)return;
+  mouse.x=(e.clientX/innerWidth)*2-1;
+  mouse.y=-(e.clientY/innerHeight)*2+1;
+  raycaster.setFromCamera(mouse,camera);
+  const targets=[];
+  if(roomObj) roomObj.traverse(c=>{if(c.isMesh)targets.push(c);});
+  targets.push(groundPlane);
+  const hits=raycaster.intersectObjects(targets,false);
+  if(!hits.length)return;
+  addPoint(mode, hits[0].point, '');
+});
 
 // ── Demo Room ─────────────────────────────────────────────────────────────────
 document.getElementById('btn-demo-room').addEventListener('click',buildDemoRoom);
@@ -300,32 +476,18 @@ function buildDemoRoom(){
   if(roomObj){scene.remove(roomObj);roomObj=null;}
   const g=new THREE.Group();
   const wallMat=new THREE.MeshLambertMaterial({color:0x1a2a3a,transparent:true,opacity:0.55,side:THREE.DoubleSide});
-  const floorMat=new THREE.MeshLambertMaterial({color:0x0d1520});
-
-  // Floor
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(12,10),floorMat);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(12,10),new THREE.MeshLambertMaterial({color:0x0d1520}));
   floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; g.add(floor);
-
-  // Walls (simple box room 12x10x3)
-  const walls=[
-    {w:12,h:3,pos:[0,1.5,-5],ry:0},
-    {w:12,h:3,pos:[0,1.5, 5],ry:0},
-    {w:10,h:3,pos:[-6,1.5,0],ry:Math.PI/2},
-    {w:10,h:3,pos:[ 6,1.5,0],ry:Math.PI/2},
-  ];
-  walls.forEach(w=>{
-    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w.w,w.h),wallMat.clone());
-    mesh.position.set(...w.pos); mesh.rotation.y=w.ry;
-    mesh.userData.isWall=true; g.add(mesh);
+  [{w:12,h:3,pos:[0,1.5,-5],ry:0},{w:12,h:3,pos:[0,1.5,5],ry:0},
+   {w:10,h:3,pos:[-6,1.5,0],ry:Math.PI/2},{w:10,h:3,pos:[6,1.5,0],ry:Math.PI/2}
+  ].forEach(w=>{
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(w.w,w.h),wallMat.clone());
+    m.position.set(...w.pos); m.rotation.y=w.ry; m.userData.isWall=true; g.add(m);
   });
-  // Ceiling
   const ceil=new THREE.Mesh(new THREE.PlaneGeometry(12,10),wallMat.clone());
   ceil.rotation.x=Math.PI/2; ceil.position.y=3; g.add(ceil);
-
-  // Inner wall (partition)
   const inner=new THREE.Mesh(new THREE.PlaneGeometry(6,3),wallMat.clone());
   inner.position.set(0,1.5,0); inner.userData.isWall=true; g.add(inner);
-
   roomObj=g; scene.add(g);
   camera.position.set(0,14,16); controls.target.set(0,1.5,0);
   showStatus('Demo-Raum geladen · Jetzt Router & Geräte platzieren!');
@@ -337,36 +499,29 @@ document.getElementById('obj-folder').addEventListener('change',async function()
   const objFile=files.find(f=>f.name.endsWith('.obj'));
   const mtlFile=files.find(f=>f.name.endsWith('.mtl'));
   if(!objFile){showStatus('Keine .obj Datei gefunden',3000);return;}
-
   const fileMap={};
   files.forEach(f=>fileMap[f.name]=f);
-
   const manager=new THREE.LoadingManager();
   manager.setURLModifier(url=>{
     const name=url.split('/').pop();
     if(fileMap[name]) return URL.createObjectURL(fileMap[name]);
     return url;
   });
-
   try{
     if(roomObj){scene.remove(roomObj);roomObj=null;}
     let obj;
     if(mtlFile){
       const mtlLoader=new MTLLoader(manager);
-      const mtlText=await mtlFile.text();
-      const materials=mtlLoader.parse(mtlText,'');
+      const materials=mtlLoader.parse(await mtlFile.text(),'');
       materials.preload();
       const objLoader=new OBJLoader(manager);
       objLoader.setMaterials(materials);
-      const objText=await objFile.text();
-      obj=objLoader.parse(objText);
+      obj=objLoader.parse(await objFile.text());
     } else {
       const objLoader=new OBJLoader(manager);
-      const objText=await objFile.text();
-      obj=objLoader.parse(objText);
+      obj=objLoader.parse(await objFile.text());
       obj.traverse(c=>{if(c.isMesh)c.material=new THREE.MeshLambertMaterial({color:0x1a2a3a,transparent:true,opacity:0.6,side:THREE.DoubleSide});});
     }
-    // Auto-scale & center
     const box=new THREE.Box3().setFromObject(obj);
     const size=box.getSize(new THREE.Vector3());
     const maxDim=Math.max(size.x,size.y,size.z);
@@ -374,101 +529,10 @@ document.getElementById('obj-folder').addEventListener('change',async function()
     const center=box.getCenter(new THREE.Vector3());
     obj.position.sub(center.multiplyScalar(10/maxDim));
     roomObj=obj; scene.add(obj);
-    showStatus('OBJ geladen ✓ · Raum bereit');
+    showStatus('OBJ geladen ✓');
   } catch(e){
-    showStatus('Fehler beim Laden: '+e.message,4000);
-    console.error(e);
+    showStatus('Fehler: '+e.message,4000); console.error(e);
   }
-});
-
-// ── Point Placement ───────────────────────────────────────────────────────────
-const modeColors={router:0xff9a00,pc:0x00ccff,zone:0x00ff88,avoid:0xff3333};
-const modeIcons ={router:'📡',pc:'💻',zone:'✅',avoid:'🚫'};
-
-renderer.domElement.addEventListener('click',onCanvasClick);
-
-function onCanvasClick(e){
-  if(e.target!==renderer.domElement)return;
-  mouse.x=(e.clientX/innerWidth)*2-1;
-  mouse.y=-(e.clientY/innerHeight)*2+1;
-  raycaster.setFromCamera(mouse,camera);
-
-  const targets=[];
-  if(roomObj) roomObj.traverse(c=>{if(c.isMesh)targets.push(c);});
-  targets.push(groundPlane);
-
-  const hits=raycaster.intersectObjects(targets,false);
-  if(!hits.length)return;
-
-  const pt=hits[0].point;
-  addPoint(mode,pt);
-}
-
-function addPoint(type,pos){
-  const geo=type==='zone'||type==='avoid'
-    ? new THREE.CylinderGeometry(0.4,0.4,0.05,16)
-    : new THREE.SphereGeometry(0.22,16,16);
-  const mat=new THREE.MeshLambertMaterial({color:modeColors[type],emissive:modeColors[type],emissiveIntensity:0.4});
-  const mesh=new THREE.Mesh(geo,mat);
-  mesh.position.copy(pos);
-  mesh.castShadow=true;
-  scene.add(mesh);
-
-  // Glow ring
-  const ring=new THREE.Mesh(
-    new THREE.RingGeometry(0.28,0.42,32),
-    new THREE.MeshBasicMaterial({color:modeColors[type],transparent:true,opacity:0.35,side:THREE.DoubleSide})
-  );
-  ring.rotation.x=-Math.PI/2;
-  ring.position.copy(pos); ring.position.y+=0.02;
-  scene.add(ring);
-
-  const id=Date.now()+'_'+Math.random().toString(36).slice(2,6);
-  placedPoints.push({id,type,pos:pos.clone(),mesh,ring,label:type});
-  renderPointsList();
-  if(type==='router') rebuildSignal();
-  showStatus(`${modeIcons[type]} ${modeLabel(type)} gesetzt bei (${pos.x.toFixed(1)}, ${pos.y.toFixed(1)}, ${pos.z.toFixed(1)})`);
-}
-
-function renderPointsList(){
-  if(!placedPoints.length){
-    pointsList.innerHTML='<div style="font-size:10px;color:#4a7a9a;">Noch keine Objekte gesetzt.</div>';
-    return;
-  }
-  pointsList.innerHTML=placedPoints.map(p=>`
-    <div class="point-item tag-${p.type}" id="pi-${p.id}">
-      <div class="name">${modeIcons[p.type]} ${modeLabel(p.type)}</div>
-      <div class="coords">${p.pos.x.toFixed(2)}, ${p.pos.y.toFixed(2)}, ${p.pos.z.toFixed(2)}</div>
-      <div class="point-actions">
-        <button onclick="window.focusPoint('${p.id}')">🎯 Fokus</button>
-        <button class="danger" onclick="window.removePoint('${p.id}')">🗑️ Löschen</button>
-      </div>
-    </div>`).join('');
-}
-
-window.focusPoint=function(id){
-  const p=placedPoints.find(x=>x.id===id);
-  if(!p)return;
-  controls.target.copy(p.pos);
-  camera.position.set(p.pos.x+3,p.pos.y+4,p.pos.z+5);
-};
-
-window.removePoint=function(id){
-  const idx=placedPoints.findIndex(x=>x.id===id);
-  if(idx<0)return;
-  const p=placedPoints[idx];
-  scene.remove(p.mesh); scene.remove(p.ring);
-  placedPoints.splice(idx,1);
-  renderPointsList();
-  if(p.type==='router') rebuildSignal();
-};
-
-document.getElementById('btn-clear-points').addEventListener('click',()=>{
-  placedPoints.forEach(p=>{scene.remove(p.mesh);scene.remove(p.ring);});
-  placedPoints=[];
-  clearSignal();
-  renderPointsList();
-  showStatus('Alle Objekte gelöscht');
 });
 
 // ── Signal Simulation ─────────────────────────────────────────────────────────
@@ -477,55 +541,55 @@ function clearSignal(){
   signalMeshes=[];
 }
 
-// Antennendipol-Modell: G(θ) ∝ sin²(θ) relativ zur Antennenachse
 function dipolGain(worldDir, antennaAxis){
-  const dot=worldDir.dot(antennaAxis.normalize());
-  const sinSq=1-dot*dot; // sin²θ = 1 - cos²θ
-  return Math.max(0,sinSq);
+  const dot=worldDir.dot(antennaAxis.clone().normalize());
+  return Math.max(0, 1-dot*dot); // sin²θ
+}
+
+// 6-Antennen Modell:
+// • 2 Seitenantennen L/R: azimuth = ±90° (links/rechts), elevation = 90° (nach oben)
+//   → entspricht deinen 180° links/rechts + 90° nach oben
+// • 4 Hinterantennen: gleichmäßig auf der Rückseite verteilt (±spread, ±backElev)
+function getAntennaAxes(){
+  const azRad = AP.azimuth * (Math.PI/180);   // Seite: halber Winkel L/R
+  const elRad = AP.elevation * (Math.PI/180); // Seite: Elevation nach oben
+  const spRad = AP.spread * (Math.PI/180);    // Hinten: Spreizung
+  const beRad = AP.backElev * (Math.PI/180);  // Hinten: Elevation
+
+  return [
+    // Seite Links: ±azimuth mit elevation
+    new THREE.Vector3( Math.sin(azRad)*Math.cos(elRad),  Math.sin(elRad), Math.cos(azRad)*Math.cos(elRad)),
+    // Seite Rechts
+    new THREE.Vector3(-Math.sin(azRad)*Math.cos(elRad),  Math.sin(elRad), Math.cos(azRad)*Math.cos(elRad)),
+    // Hinten 4: nach hinten (-Z) mit Spreizung
+    new THREE.Vector3( Math.sin(spRad)*Math.cos(beRad),   Math.sin(beRad), -Math.cos(spRad)*Math.cos(beRad)),
+    new THREE.Vector3(-Math.sin(spRad)*Math.cos(beRad),   Math.sin(beRad), -Math.cos(spRad)*Math.cos(beRad)),
+    new THREE.Vector3( Math.sin(spRad)*Math.cos(beRad)*0.5, Math.sin(beRad+0.3), -Math.cos(spRad*0.5)*Math.cos(beRad)),
+    new THREE.Vector3(-Math.sin(spRad)*Math.cos(beRad)*0.5, Math.sin(beRad+0.3), -Math.cos(spRad*0.5)*Math.cos(beRad)),
+  ];
 }
 
 function computeSignalAt(samplePos, routerPos){
-  const p=antennaParams;
-  const freq=p.frequency;
-  // Path-loss model (free-space approx, simplified)
   const dist=samplePos.distanceTo(routerPos);
   if(dist<0.01)return 1;
-  const fspl=Math.pow(10,(20*Math.log10(dist)+20*Math.log10(freq*1e9)-147.55)/10);
-  const txLinear=Math.pow(10,p.power/10)/1000;
+  const fspl=Math.pow(10,(20*Math.log10(dist)+20*Math.log10(AP.frequency*1e9)-147.55)/10);
+  const txLinear=Math.pow(10,AP.power/10)/1000;
   let pathPower=txLinear/Math.max(fspl,1e-12);
 
-  // 6 Antennen aufaddieren
   const rel=new THREE.Vector3().subVectors(samplePos,routerPos).normalize();
-  const azRad=p.azimuth*(Math.PI/180);
-  const elRad=p.elevation*(Math.PI/180);
-  const spRad=p.spread*(Math.PI/180);
-
-  const antennas=[
-    // 2 Außen L/R (azimuth ±)
-    new THREE.Vector3(Math.sin( azRad)*Math.cos(elRad), Math.sin(elRad), Math.cos( azRad)*Math.cos(elRad)),
-    new THREE.Vector3(Math.sin(-azRad)*Math.cos(elRad), Math.sin(elRad), Math.cos(-azRad)*Math.cos(elRad)),
-    // 4 Mitte mit Spreizung
-    new THREE.Vector3(Math.sin( spRad), 0, Math.cos( spRad)),
-    new THREE.Vector3(Math.sin(-spRad), 0, Math.cos(-spRad)),
-    new THREE.Vector3(0, Math.sin( spRad*0.5), Math.cos( spRad*0.5)),
-    new THREE.Vector3(0,-Math.sin( spRad*0.5), Math.cos( spRad*0.5)),
-  ];
-
+  const axes=getAntennaAxes();
   let gain=0;
-  antennas.forEach(ax=>{ gain+=dipolGain(rel,ax); });
-  gain/=6;
+  axes.forEach(ax=>{ gain+=dipolGain(rel,ax); });
+  gain/=axes.length;
 
-  // Frequenz-Dämpfungsfaktor (höher = mehr Dämpfung durch Wände/Luft)
-  const freqFactor = freq>=6 ? 0.5 : freq>=5 ? 0.72 : 1.0;
+  const freqFactor = AP.frequency>=6?0.5:AP.frequency>=5?0.72:1.0;
   let signal=pathPower*gain*freqFactor;
 
-  // Nachbar-Richtung (negative Z als Beispiel-Nachbarseite)
+  // Nachbar-Dämpfung (negative Z = Nachbarseite)
   const neighborDir=new THREE.Vector3(0,0,-1);
   const neighborAlign=Math.max(0,rel.dot(neighborDir));
-  const neighborDamp=1-(antennaParams.neighborDamp*neighborAlign*neighborAlign);
-  signal*=Math.max(0.05,neighborDamp);
+  signal*=Math.max(0.05, 1-(AP.neighborDamp*neighborAlign*neighborAlign));
 
-  // Normieren auf 0-1 (pragmatisch)
   return Math.min(1,signal*1e8);
 }
 
@@ -535,36 +599,28 @@ function rebuildSignal(){
   if(!router)return;
   const rp=router.pos;
 
-  // Volumetrische Punkte-Cloud via Instanced Spheres
-  const N=14; const step=1.5;
+  const N=14; const step=0.75;
   const positions=[]; const strengths=[];
-
-  for(let x=-N;x<=N;x++) for(let y=-2;y<=5;y++) for(let z=-N;z<=N;z++){
-    const sp=new THREE.Vector3(rp.x+x*step*0.5, rp.y+y*step*0.45, rp.z+z*step*0.5);
+  for(let x=-N;x<=N;x++) for(let y=-2;y<=6;y++) for(let z=-N;z<=N;z++){
+    const sp=new THREE.Vector3(rp.x+x*step, rp.y+y*step*0.6, rp.z+z*step);
     const s=computeSignalAt(sp,rp);
     if(s>0.01){positions.push(sp);strengths.push(s);}
   }
-
   if(!positions.length)return;
 
-  const geo=new THREE.SphereGeometry(0.28,6,6);
-  const mat=new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,side:THREE.FrontSide});
-
-  // Batched per color-band
+  const geo=new THREE.SphereGeometry(0.22,6,6);
   const bands=[
     {min:0.65,color:new THREE.Color(0x0096ff),op:0.75},
-    {min:0.35,color:new THREE.Color(0x00e880),op:0.48},
-    {min:0.12,color:new THREE.Color(0xff6000),op:0.28},
-    {min:0.01,color:new THREE.Color(0xff0000),op:0.12},
+    {min:0.35,color:new THREE.Color(0x00e880),op:0.50},
+    {min:0.12,color:new THREE.Color(0xff6000),op:0.30},
+    {min:0.01,color:new THREE.Color(0xff2200),op:0.14},
   ];
 
-  bands.forEach(band=>{
-    const pts=positions.filter((_,i)=>strengths[i]>=band.min && (band===bands[bands.length-1]||strengths[positions.indexOf(_)]<(bands[bands.indexOf(band)-1]?.min||2)));
+  bands.forEach((band,bi)=>{
+    const maxMin=bands[bi-1]?.min??2;
+    const pts=positions.filter((_,i)=>strengths[i]>=band.min && strengths[i]<maxMin);
     if(!pts.length)return;
-    const iGeo=new THREE.InstancedBufferGeometry().copy(geo);
-    const iMat=mat.clone();
-    iMat.color=band.color;
-    iMat.opacity=band.op*(antennaParams.opacity);
+    const iMat=new THREE.MeshBasicMaterial({color:band.color,transparent:true,depthWrite:false,opacity:band.op*AP.opacity});
     iMat.userData={opacityFactor:band.op};
     const mesh=new THREE.InstancedMesh(geo,iMat,pts.length);
     const dummy=new THREE.Object3D();
@@ -575,41 +631,48 @@ function rebuildSignal(){
     signalMeshes.push(mesh);
   });
 
-  // Antenna visualization on router
   buildAntennaModel(rp);
 }
 
-// ── Antenna 3D Model ──────────────────────────────────────────────────────────
-let antennaGroup=null;
+// ── 6-Antennen 3D Modell ──────────────────────────────────────────────────────
 function buildAntennaModel(pos){
-  if(antennaGroup){scene.remove(antennaGroup);}
+  if(antennaGroup){scene.remove(antennaGroup); const idx=signalMeshes.indexOf(antennaGroup); if(idx>=0)signalMeshes.splice(idx,1);}
   antennaGroup=new THREE.Group();
   antennaGroup.position.copy(pos);
 
-  const bodyGeo=new THREE.BoxGeometry(0.35,0.12,0.22);
-  const bodyMat=new THREE.MeshLambertMaterial({color:0x222233});
-  antennaGroup.add(new THREE.Mesh(bodyGeo,bodyMat));
+  // Router-Körper
+  antennaGroup.add(new THREE.Mesh(
+    new THREE.BoxGeometry(0.40,0.10,0.28),
+    new THREE.MeshLambertMaterial({color:0x222233})
+  ));
 
-  const stickGeo=new THREE.CylinderGeometry(0.015,0.015,0.55,8);
+  const stickGeo=new THREE.CylinderGeometry(0.013,0.013,0.60,8);
   const stickMat=new THREE.MeshLambertMaterial({color:0x888899,emissive:0x334455,emissiveIntensity:0.3});
 
-  const azRad=antennaParams.azimuth*(Math.PI/180);
-  const elRad=antennaParams.elevation*(Math.PI/180);
-  const spRad=antennaParams.spread*(Math.PI/180);
+  const azRad=AP.azimuth*(Math.PI/180);
+  const elRad=AP.elevation*(Math.PI/180);
+  const spRad=AP.spread*(Math.PI/180);
+  const beRad=AP.backElev*(Math.PI/180);
 
-  // Outer antennas L/R
-  [1,-1].forEach(side=>{
+  // 2 Seitenantennen L/R
+  [[1,azRad],[-1,azRad]].forEach(([side,az])=>{
     const s=new THREE.Mesh(stickGeo,stickMat.clone());
-    s.position.set(side*0.16,0.12,0);
-    s.rotation.z=side*azRad;
-    s.rotation.x=-elRad;
+    s.position.set(side*0.18, 0.12, 0.04);
+    s.rotation.z = side * az;
+    s.rotation.x = -elRad * 0.6;
     antennaGroup.add(s);
   });
-  // Center antennas
-  [[spRad,0],[-spRad,0],[0,spRad*0.5],[0,-spRad*0.5]].forEach(([rz,rx])=>{
+
+  // 4 Hinterantennen
+  [
+    [spRad,  beRad,  0.08],
+    [-spRad, beRad,  0.08],
+    [spRad*0.5,  beRad+0.25, -0.04],
+    [-spRad*0.5, beRad+0.25, -0.04],
+  ].forEach(([rz,rx,zOff])=>{
     const s=new THREE.Mesh(stickGeo,stickMat.clone());
-    s.position.set(0,0.12,0);
-    s.rotation.z=rz; s.rotation.x=rx;
+    s.position.set(0, 0.12, zOff);
+    s.rotation.z=rz; s.rotation.x=-(rx);
     antennaGroup.add(s);
   });
 
@@ -630,17 +693,16 @@ function animate(){
   requestAnimationFrame(animate);
   t+=0.012;
   controls.update();
-  // Pulsate signal
   signalMeshes.forEach(m=>{
     if(m.material&&m.userData.opacityFactor){
-      m.material.opacity=(antennaParams.opacity*m.userData.opacityFactor)*(0.85+0.15*Math.sin(t));
+      m.material.opacity=(AP.opacity*m.userData.opacityFactor)*(0.85+0.15*Math.sin(t));
     }
   });
   renderer.render(scene,camera);
 }
 animate();
 
-showStatus('🎉 WiFi Visualizer bereit — Demo-Raum laden oder OBJ importieren!',4000);
+showStatus('🎉 WiFi Visualizer v2 bereit — Demo-Raum laden oder OBJ importieren!',4000);
 </script>
 </body>
 </html>
